@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Control de Producción</title>
+  <style>
+    body {
+      background-color: #c7e0ff; /* Fondo azul claro */
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 70%;
+      background-color: #fff;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 10px;
+    }
+    th {
+      background-color: #4682b4;
+      color: white;
+    }
+    .bajo {
+      color: red;
+      font-weight: bold;
+    }
+    .aceptable {
+      color: orange;
+      font-weight: bold;
+    }
+    .excelente {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Control de Producción</h1>
+
+  <script>
+    // Ingreso del operario
+    let operario = prompt("Ingrese el nombre del operario:");
+    let produccionDiaria = [];
+    let continuar = "si";
+
+    while (continuar.toLowerCase() === "si") {
+      // Elegir el tipo de producto cada día
+      let tipo = parseInt(prompt("Ingrese el tipo de producto: 1- Componente A, 2- Componente B, 3- Componente C"));
+      let producto;
+      let costoUnitario;
+
+      switch (tipo) {
+        case 1:
+          producto = "Componente A";
+          costoUnitario = 5000;
+          break;
+        case 2:
+          producto = "Componente B";
+          costoUnitario = 7000;
+          break;
+        case 3:
+          producto = "Componente C";
+          costoUnitario = 10000;
+          break;
+        default:
+          producto = "Producto inválido";
+          costoUnitario = 0;
+      }
+
+      // Ingresar piezas del día
+      let piezas = parseInt(prompt("Ingrese la cantidad de piezas producidas hoy:"));
+      produccionDiaria.push({
+        producto: producto,
+        piezas: piezas,
+        costoUnitario: costoUnitario
+      });
+
+      continuar = prompt("¿Desea registrar otro día? (si/no):");
+    }
+
+    // Calcular total de piezas y costo total
+    let totalPiezas = 0;
+    let costoTotal = 0;
+
+    for (let i = 0; i < produccionDiaria.length; i++) {
+      totalPiezas += produccionDiaria[i].piezas;
+      costoTotal += produccionDiaria[i].piezas * produccionDiaria[i].costoUnitario;
+    }
+
+    // Evaluar rendimiento
+    let rendimiento;
+    let claseRendimiento;
+    if (totalPiezas < 50) {
+      rendimiento = "Bajo rendimiento";
+      claseRendimiento = "bajo";
+    } else if (totalPiezas <= 100) {
+      rendimiento = "Rendimiento aceptable";
+      claseRendimiento = "aceptable";
+    } else {
+      rendimiento = "Rendimiento excelente";
+      claseRendimiento = "excelente";
+    }
+
+    // Mostrar resultados
+    document.write("<h2>Resumen de Producción</h2>");
+    document.write("<p><strong>Operario:</strong> " + operario + "</p>");
+
+    // Crear tabla
+    document.write("<table>");
+    document.write("<tr><th>Día</th><th>Producto</th><th>Piezas</th><th>Costo Unitario</th><th>Costo Día</th></tr>");
+
+    for (let i = 0; i < produccionDiaria.length; i++) {
+      let costoDia = produccionDiaria[i].piezas * produccionDiaria[i].costoUnitario;
+      document.write("<tr>");
+      document.write("<td>" + (i + 1) + "</td>");
+      document.write("<td>" + produccionDiaria[i].producto + "</td>");
+      document.write("<td>" + produccionDiaria[i].piezas + "</td>");
+      document.write("<td>$" + produccionDiaria[i].costoUnitario.toLocaleString() + "</td>");
+      document.write("<td>$" + costoDia.toLocaleString() + "</td>");
+      document.write("</tr>");
+    }
+
+    document.write("</table>");
+    document.write("<hr>");
+    document.write("<p><strong>Total de piezas:</strong> " + totalPiezas + "</p>");
+    document.write("<p><strong>Costo total de producción:</strong> $" + costoTotal.toLocaleString() + "</p>");
+    document.write("<p class='" + claseRendimiento + "'><strong>Nivel de rendimiento:</strong> " + rendimiento + "</p>");
+  </script>
+</body>
+</html>
